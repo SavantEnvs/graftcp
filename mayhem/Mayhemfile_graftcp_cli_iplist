@@ -1,0 +1,13 @@
+project: savantenvs/graftcp
+target: graftcp-cli-iplist
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/graftcp-cli-iplist/testsuite
+
+# The tracer CLI loading a black list and a white list file (load_ip_file ->
+# cidr_trie_insert_str), then tracing /bin/true.
+cmds:
+  - cmd: /mayhem/graftcp_cli -n -b @@ -w @@ /bin/true
+    afl: true
+    timeout: 10

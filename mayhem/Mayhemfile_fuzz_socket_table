@@ -1,0 +1,10 @@
+project: savantenvs/graftcp
+target: fuzz-socket-table
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-socket-table/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_socket_table
+    libfuzzer: true
+    timeout: 5

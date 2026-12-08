@@ -1,0 +1,10 @@
+project: savantenvs/graftcp
+target: fuzz-go-socks5-udp
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-go-socks5-udp/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_go_socks5_udp
+    libfuzzer: true
+    timeout: 5

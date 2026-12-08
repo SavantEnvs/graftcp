@@ -1,0 +1,10 @@
+project: savantenvs/graftcp
+target: fuzz-cidr-trie
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-cidr-trie/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_cidr_trie
+    libfuzzer: true
+    timeout: 5

@@ -1,0 +1,17 @@
+project: savantenvs/graftcp
+target: graftcp-cli-replay
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/graftcp-cli-replay/testsuite
+
+# The tracer CLI tracing graftcp-replay, which replays the input as socket,
+# connect/sendto/sendmsg/sendmmsg, dup/fcntl/close/close_range syscalls; the
+# tracer rewrites the sockaddrs in the tracee's memory and tracks its fds.
+# --replay-input makes the tracer itself read @@ and pass the bytes to the
+# tracee through an inherited memfd, so the fuzzed process consumes the input.
+# mayhem-lint: ok-image-path (/mayhem/graftcp-replay is the tracee binary, only executed)
+cmds:
+  - cmd: /mayhem/graftcp_cli --replay-input @@ -n -p 1 -U 2 -D 3 /mayhem/graftcp-replay
+    afl: true
+    timeout: 10

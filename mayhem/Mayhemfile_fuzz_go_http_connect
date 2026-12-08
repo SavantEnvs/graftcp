@@ -1,0 +1,10 @@
+project: savantenvs/graftcp
+target: fuzz-go-http-connect
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-go-http-connect/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_go_http_connect
+    libfuzzer: true
+    timeout: 5
